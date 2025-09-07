@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Ammera 🎉</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: 'Arial', sans-serif; background:#ffe6f0; color:#333; overflow:hidden; }
+    .page { display:none; height:100vh; width:100vw; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:20px; position:relative; }
+    .active { display:flex; }
+    h1 { font-size:2.5em; color:#ff4d6d; margin-bottom:20px; z-index:2; }
+    p { font-size:1.2em; margin-bottom:20px; z-index:2; }
+    .arrow { font-size:2em; cursor:pointer; margin-top:20px; animation:bounce 1.5s infinite; z-index:2; }
+    @keyframes bounce { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-10px); } }
+    .photo { width:200px; height:200px; border-radius:50%; object-fit:cover; border:5px solid #ff4d6d; margin-bottom:20px; z-index:2; }
+    .gift { font-size:4em; cursor:pointer; margin-top:20px; z-index:2; }
+    .note { display:none; background:white; padding:20px; border-radius:15px; max-width:300px; margin-top:20px; box-shadow:0 4px 8px rgba(0,0,0,0.2); z-index:2; }
+    .countdown { font-size:2em; color:#ff4d6d; margin-top:20px; z-index:2; }
+    .hint { margin-top:10px; font-size:1.1em; color:#333; z-index:2; }
+
+    /* Balloons */
+    .balloon {
+      position:absolute; bottom:-150px; width:50px; height:70px;
+      background:#ff4d6d; border-radius:50% 50% 50% 50%;
+      animation: floatUp 8s infinite ease-in;
+    }
+    .balloon::after {
+      content:""; position:absolute; bottom:-20px; left:22px; width:6px; height:20px; background:#555;
+    }
+    @keyframes floatUp {
+      0% { transform:translateY(0) rotate(0deg); opacity:1; }
+      100% { transform:translateY(-120vh) rotate(20deg); opacity:0; }
+    }
+
+    /* Confetti */
+    .confetti {
+      position:absolute; width:8px; height:14px; background:#ffcc00;
+      top:-20px; animation: fall 5s linear infinite;
+    }
+    @keyframes fall {
+      0% { transform:translateY(0) rotate(0deg); }
+      100% { transform:translateY(120vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Page 1: Countdown -->
+<div class="page active" id="page1">
+  <h1>⏳ Countdown to Ammera’s Birthday 🎉</h1>
+  <div class="countdown" id="countdown"></div>
+</div>
+
+<!-- Page 2 -->
+<div class="page" id="page2">
+  <h1>💖 Happy Birthday Journey Begins 💖</h1>
+  <p>Dear Ammera Fathima, step into your surprise 🎁✨</p>
+  <div class="arrow" onclick="nextPage()">➡️</div>
+</div>
+
+<!-- Page 3 -->
+<div class="page" id="page3">
+  <h1>🌸 A Special Day 🌸</h1>
+  <p>You are cherished, loved, and celebrated today and always ❤️</p>
+  <div class="arrow" onclick="nextPage()">➡️</div>
+</div>
+
+<!-- Page 4: Final Wishes -->
+<div class="page" id="page4">
+  <img src="ameera.jpg.jpg" alt="Ammera" class="photo">
+  <h1>🎂 Happy Birthday Ammera Fathima 🎂</h1>
+  <p>Wishing you endless happiness, love, and success 💕💫</p>
+  <div class="gift" onclick="showNote()">🎁</div>
+  <div class="hint">⬇️ Open me</div>
+  <div class="note" id="note">
+    <img src="ameera.jpg.jpg" alt="Ammera" class="photo" style="width:140px;height:140px;">
+    <p>Dear Ammera 💕,<br>
+       On your special day, I just want you to know how much you mean to me.  
+       May your life always shine as bright as your smile ✨❤️</p>
+  </div>
+</div>
+
+<script>
+  let currentPage = 1;
+  function nextPage() {
+    document.getElementById("page" + currentPage).classList.remove("active");
+    currentPage++;
+    document.getElementById("page" + currentPage).classList.add("active");
+  }
+
+  function showNote() {
+    document.getElementById("note").style.display = "block";
+  }
+
+  // Countdown
+  function startCountdown() {
+    let now = new Date();
+    let tomorrow = new Date();
+    tomorrow.setDate(now.getDate() + 1);
+    tomorrow.setHours(0,0,0,0); // midnight
+    
+    let timer = setInterval(function() {
+      now = new Date().getTime();
+      let distance = tomorrow - now;
+      let hours = Math.floor((distance % (1000*60*60*24))/(1000*60*60));
+      let minutes = Math.floor((distance % (1000*60*60))/(1000*60));
+      let seconds = Math.floor((distance % (1000*60))/1000);
+
+      document.getElementById("countdown").innerHTML = hours + "h "
+        + minutes + "m " + seconds + "s ";
+
+      if (distance <= 0) {
+        clearInterval(timer);
+        document.getElementById("page1").classList.remove("active");
+        currentPage = 1;
+        nextPage();
+      }
+    }, 1000);
+  }
+  startCountdown();
+
+  // 🎈 Add balloons & confetti dynamically
+  function addCelebrations() {
+    setInterval(() => {
+      let balloon = document.createElement("div");
+      balloon.className = "balloon";
+      balloon.style.left = Math.random() * 90 + "vw";
+      balloon.style.background = ["#ff4d6d","#ffcc00","#00ccff","#66ff66"][Math.floor(Math.random()*4)];
+      document.body.appendChild(balloon);
+      setTimeout(()=> balloon.remove(),8000);
+    }, 2000);
+
+    setInterval(() => {
+      let confetti = document.createElement("div");
+      confetti.className = "confetti";
+      confetti.style.left = Math.random()*100 + "vw";
+      confetti.style.background = ["#ff4d6d","#ffcc00","#00ccff","#66ff66"][Math.floor(Math.random()*4)];
+      confetti.style.animationDuration = (3+Math.random()*3)+"s";
+      document.body.appendChild(confetti);
+      setTimeout(()=> confetti.remove(),5000);
+    }, 300);
+  }
+  addCelebrations();
+</script>
+
+</body>
+</html>
